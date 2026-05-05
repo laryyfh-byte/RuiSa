@@ -1,0 +1,57 @@
+# Build outputs
+*.hex
+*.rpd
+*.dep
+*.lnp
+*.map
+*.htm
+*.build_log.htm
+Objects/
+Listings/
+Output/
+
+# IDE
+.vscode/settings.json
+.vscode/c_cpp_properties.json
+.vscode/keil-assistant.log
+.secure_*
+.secure_*
+.secure_xml
+.secure_rzone
+.secure_azone
+.api_xml
+.settings/
+
+# Cloud server dependencies (install via npm install)
+cloud_server/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Keil/uVision
+*.uvguix.*
+*.uvoptx
+*.uvprojx
+*.dbgconf
+configuration.xml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+*.egg-info/
+dist/
+build/
+
+# Model files (can be large, exclude from repo)
+*.pkl
+*.h5
+*.pth
+models/*.pkl

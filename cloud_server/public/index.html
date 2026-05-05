@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能健康监护系统 - 患者端</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ==================== 登录页面 ==================== -->
+        <div id="login-page" class="page">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <div class="login-logo">
+                        <div class="logo-icon">&#9829;</div>
+                        <h1>智能健康监护</h1>
+                        <p class="login-subtitle">Health Monitoring System</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <input type="text" id="username" placeholder="请输入用户名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>密码</label>
+                            <input type="password" id="password" placeholder="请输入密码" required>
+                        </div>
+                        <button type="submit" class="btn-login">登 录</button>
+                        <p class="error" id="login-error"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 主页面 ==================== -->
+        <div id="main-page" class="page hidden">
+
+            <!-- 顶部状态栏 -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <div class="logo-small">
+                        <span class="logo-icon-sm">&#9829;</span>
+                        <span class="logo-text">健康监护</span>
+                    </div>
+                </div>
+                <div class="top-bar-center">
+                    <nav class="main-nav">
+                        <button class="nav-btn active" data-page="dashboard">&#9670; 仪表盘</button>
+                        <button class="nav-btn" data-page="realtime-monitor">&#9675; 实时监控</button>
+                        <button class="nav-btn" data-page="devices">&#9651; 设备</button>
+                        <button class="nav-btn" data-page="ai-analysis">&#9830; AI分析</button>
+                        <button class="nav-btn" data-page="health-trend">&#9654; 健康趋势</button>
+                        <button class="nav-btn" data-page="voice-assistant">&#9832; AI助手</button>
+                    </nav>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-info">
+                        <span class="user-name" id="user-name"></span>
+                        <div class="status-badge" id="connection-status">
+                            <span class="status-dot offline"></span>
+                            <span class="status-text">未连接</span>
+                        </div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">退出</button>
+                </div>
+            </header>
+
+            <!-- 主内容区 -->
+            <div class="main-layout">
+
+                <!-- ==================== 仪表盘 ==================== -->
+                <div id="dashboard" class="content-page">
+                    <div class="page-header">
+                        <h3 class="page-title">患者监护仪表盘</h3>
+                        <span class="page-time" id="dashboard-time"></span>
+                    </div>
+                    <div id="patient-list" class="patient-grid"></div>
+                </div>
+
+                <!-- ==================== 实时监控面板 ==================== -->
+                <div id="realtime-monitor" class="content-page hidden">
+                    <div class="page-header">
+                        <h3 class="page-title">实时体征数据</h3>
+                        <div class="live-badge">
+                            <span class="live-dot"></span>
+                            <span>实时</span>
+                        </div>
+                    </div>
+                    <div id="realtime-panel" class="monitor-grid"></div>
+                </div>
+
+                <!-- ==================== 设备管理 ==================== -->
+                <div id="devices" class="content-page hidden">
+                    <div class="page-header">
+                        <h3 class="page-title">设备列表</h3>
+                    </div>
+                    <div id="device-list" class="device-grid"></div>
+                </div>
+
+                <!-- ==================== AI分析 ==================== -->
+                <div id="ai-analysis" class="content-page hidden">
+                    <div class="page-header">
+                        <h3 class="page-title">AI 健康分析</h3>
+                    </div>
+                    <div class="ai-panel">
+                        <div class="ai-card">
+                            <div class="ai-card-header">
+                                <span class="ai-icon">&#9670;</span>
+                                <h4>心率异常检测</h4>
+                            </div>
+                            <div class="ai-card-body">
+                                <div class="form-group">
+                                    <label>心率 (BPM)</label>
+                                    <input type="number" id="heart-rate-input" placeholder="输入心率值，例如 75">
+                                </div>
+                                <button class="btn-ai" onclick="detectHeartAnomaly()">开始检测</button>
+                                <div id="heart-result" class="result-box"></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-card">
+                            <div class="ai-card-header">
+                                <span class="ai-icon">&#9651;</span>
+                                <h4>跌倒检测</h4>
+                            </div>
+                            <div class="ai-card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>X轴 (m/s²)</label>
+                                        <input type="number" id="acc-x" value="0" step="0.1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Y轴 (m/s²)</label>
+                                        <input type="number" id="acc-y" value="0" step="0.1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Z轴 (m/s²)</label>
+                                        <input type="number" id="acc-z" value="9.8" step="0.1">
+                                    </div>
+                                </div>
+                                <button class="btn-ai" onclick="detectFall()">开始检测</button>
+                                <div id="fall-result" class="result-box"></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-card">
+                            <div class="ai-card-header">
+                                <span class="ai-icon">&#9670;</span>
+                                <h4>睡眠质量分析</h4>
+                            </div>
+                            <div class="ai-card-body">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>睡眠时长 (h)</label>
+                                        <input type="number" id="sleep-duration" value="7" step="0.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>平均心率 (BPM)</label>
+                                        <input type="number" id="sleep-hr" value="65" step="1">
+                                    </div>
+                                </div>
+                                <button class="btn-ai" onclick="analyzeSleep()">开始分析</button>
+                                <div id="sleep-result" class="result-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 健康趋势 ==================== -->
+                <div id="health-trend" class="content-page hidden">
+                    <div class="page-header">
+                        <h3 class="page-title">健康趋势预测</h3>
+                    </div>
+                    <div class="trend-panel">
+                        <div class="form-group">
+                            <label>预测天数</label>
+                            <select id="trend-days">
+                                <option value="7">未来 7 天</option>
+                                <option value="14">未来 14 天</option>
+                                <option value="30">未来 30 天</option>
+                            </select>
+                        </div>
+                        <button class="btn-ai" onclick="predictHealthTrend()">开始预测</button>
+                        <div id="trend-result" class="result-box"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== AI语音助手 ==================== -->
+                <div id="voice-assistant" class="content-page hidden">
+                    <div class="page-header">
+                        <h3 class="page-title">AI 健康问答助手</h3>
+                    </div>
+                    <div class="voice-panel">
+                        <div class="chat-box" id="chat-box"></div>
+                        <div class="input-box">
+                            <input type="text" id="chat-input" placeholder="请输入健康相关问题，例如：心率正常范围是多少？">
+                            <button class="btn-send" onclick="sendChat()">发送</button>
+                        </div>
+                        <button class="btn-voice" onclick="playVoiceResponse()">&#9834; 播放语音回复</button>
+                    </div>
+                </div>
+
+            </div><!-- /main-layout -->
+        </div><!-- /main-page -->
+    </div><!-- /app -->
+
+    <!-- ==================== SOS/FALL 报警弹窗 ==================== -->
+    <div id="alarm-popup" class="alarm-popup hidden">
+        <div class="alarm-popup-content">
+            <div class="alarm-icon-large">&#9888;</div>
+            <h2 id="alarm-title">紧急报警</h2>
+            <div class="alarm-info-grid">
+                <div class="alarm-info-item">
+                    <span class="alarm-label">患者</span>
+                    <span class="alarm-value" id="alarm-patient-name"></span>
+                </div>
+                <div class="alarm-info-item">
+                    <span class="alarm-label">设备</span>
+                    <span class="alarm-value" id="alarm-device-id"></span>
+                </div>
+                <div class="alarm-info-item">
+                    <span class="alarm-label">类型</span>
+                    <span class="alarm-value alarm-type-text" id="alarm-type-text"></span>
+                </div>
+                <div class="alarm-info-item">
+                    <span class="alarm-label">紧急联系人</span>
+                    <span class="alarm-value" id="alarm-contact"></span>
+                </div>
+                <div class="alarm-info-item">
+                    <span class="alarm-label">联系电话</span>
+                    <span class="alarm-value" id="alarm-phone"></span>
+                </div>
+            </div>
+            <div class="alarm-actions">
+                <button class="btn-acknowledge" onclick="acknowledgeAlarm()">确认报警</button>
+                <button class="btn-close-alarm" onclick="closeAlarmPopup()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/patients-demo-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

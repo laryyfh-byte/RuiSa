@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者监控大盘 - 智能健康监护系统</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="admin-app">
+
+        <!-- 顶部导航栏 -->
+        <header class="admin-top-bar">
+            <div class="admin-logo">
+                <span class="logo-icon">&#9829;</span>
+                <div class="admin-logo-text">
+                    <span class="logo-title">智能健康监护</span>
+                    <span class="logo-subtitle">管理监控大盘</span>
+                </div>
+            </div>
+
+            <!-- 全局统计 -->
+            <div class="admin-stats-bar">
+                <div class="stat-item">
+                    <span class="stat-value" id="stat-total">0</span>
+                    <span class="stat-label">患者总数</span>
+                </div>
+                <div class="stat-item online">
+                    <span class="stat-value" id="stat-online">0</span>
+                    <span class="stat-label">在线</span>
+                </div>
+                <div class="stat-item offline">
+                    <span class="stat-value" id="stat-offline">0</span>
+                    <span class="stat-label">离线</span>
+                </div>
+                <div class="stat-item alarm">
+                    <span class="stat-value" id="stat-alarms">0</span>
+                    <span class="stat-label">报警中</span>
+                </div>
+            </div>
+
+            <div class="admin-user-area">
+                <div class="connection-status" id="conn-status">
+                    <span class="conn-dot offline"></span>
+                    <span class="conn-text">未连接</span>
+                </div>
+                <span class="admin-user-name" id="admin-name"></span>
+                <button class="btn-back" onclick="location.href='/'">返回患者端</button>
+                <button class="btn-logout" onclick="adminLogout()">退出</button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="admin-main">
+
+            <!-- 患者网格视图 -->
+            <div class="section-header">
+                <h2 class="section-title">患者实时监控</h2>
+                <div class="section-actions">
+                    <span class="live-indicator">
+                        <span class="live-dot"></span>
+                        实时同步
+                    </span>
+                    <button class="btn-refresh" onclick="refreshAll()">&#8635; 刷新</button>
+                </div>
+            </div>
+
+            <!-- 患者卡片网格 -->
+            <div id="patient-grid" class="patient-grid"></div>
+
+            <!-- 全局报警横幅 -->
+            <div id="alarm-banner" class="alarm-banner hidden"></div>
+        </div>
+    </div>
+
+    <!-- 报警弹窗（管理员视角） -->
+    <div id="admin-alarm-popup" class="admin-alarm-popup hidden">
+        <div class="admin-alarm-content">
+            <div class="admin-alarm-icon">&#9888;</div>
+            <h2 id="admin-alarm-title">紧急报警</h2>
+            <div class="admin-alarm-info">
+                <div class="info-row">
+                    <span class="info-label">患者姓名</span>
+                    <span class="info-value" id="admin-alarm-patient"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">患者编号</span>
+                    <span class="info-value" id="admin-alarm-code"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">设备编号</span>
+                    <span class="info-value" id="admin-alarm-device"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">报警类型</span>
+                    <span class="info-value alarm-type" id="admin-alarm-kind"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">紧急联系人</span>
+                    <span class="info-value" id="admin-alarm-contact"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">联系电话</span>
+                    <span class="info-value" id="admin-alarm-phone"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">数据来源</span>
+                    <span class="info-value source-tag" id="admin-alarm-source"></span>
+                </div>
+            </div>
+            <div class="admin-alarm-actions">
+                <button class="btn-confirm" onclick="confirmAdminAlarm()">确认处理</button>
+                <button class="btn-dismiss" onclick="dismissAdminAlarm()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

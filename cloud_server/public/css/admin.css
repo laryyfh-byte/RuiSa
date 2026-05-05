@@ -1,0 +1,839 @@
+/* ==================== 管理者大盘样式 ==================== */
+
+:root {
+    --primary:     #0d6efd;
+    --primary-dark: #0a58ca;
+    --success:     #198754;
+    --danger:      #dc3545;
+    --warning:      #fd7e14;
+    --dark:        #212529;
+    --gray-700:    #495057;
+    --gray-600:    #6c757d;
+    --gray-200:    #e9ecef;
+    --gray-100:    #f8f9fa;
+    --white:       #ffffff;
+    --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md:   0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg:   0 10px 30px rgba(0,0,0,0.12);
+    --shadow-card: 0 2px 16px rgba(13,110,253,0.1);
+    --radius-sm:   6px;
+    --radius-md:   10px;
+    --radius-lg:   16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0f1923;
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ==================== 顶部导航 ==================== */
+.admin-top-bar {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    gap: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    font-size: 28px;
+    color: #58a6ff;
+}
+
+.admin-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f0f6fc;
+    letter-spacing: 0.5px;
+}
+
+.logo-subtitle {
+    font-size: 12px;
+    color: #8b949e;
+}
+
+/* 全局统计条 */
+.admin-stats-bar {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-md);
+    min-width: 90px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f0f6fc;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #8b949e;
+    margin-top: 3px;
+}
+
+.stat-item.online .stat-value { color: #3fb950; }
+.stat-item.offline .stat-value { color: #8b949e; }
+.stat-item.alarm .stat-value { color: #f85149; }
+
+/* 用户区 */
+.admin-user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #8b949e;
+}
+
+.conn-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #484f58;
+}
+
+.conn-dot.online { background: #3fb950; box-shadow: 0 0 6px #3fb950; }
+.conn-dot.offline { background: #f85149; }
+
+.admin-user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f0f6fc;
+}
+
+.btn-back, .btn-logout {
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid;
+}
+
+.btn-back {
+    background: transparent;
+    border-color: rgba(255,255,255,0.15);
+    color: #58a6ff;
+}
+
+.btn-back:hover { background: rgba(88,166,255,0.1); }
+
+.btn-logout {
+    background: transparent;
+    border-color: rgba(248,81,73,0.4);
+    color: #f85149;
+}
+
+.btn-logout:hover { background: rgba(248,81,73,0.15); }
+
+/* ==================== 主内容区 ==================== */
+.admin-main {
+    padding: 28px 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0f6fc;
+}
+
+.section-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #3fb950;
+    font-weight: 600;
+    background: rgba(63,185,80,0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(63,185,80,0.25);
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3fb950;
+    animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.5); opacity: 0.5; }
+}
+
+.btn-refresh {
+    padding: 7px 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: #8b949e;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-refresh:hover {
+    background: rgba(255,255,255,0.1);
+    color: #f0f6fc;
+}
+
+/* ==================== 患者卡片网格 ==================== */
+.patient-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+}
+
+.no-patients {
+    text-align: center;
+    padding: 80px;
+    color: #8b949e;
+    font-size: 16px;
+    grid-column: 1 / -1;
+}
+
+/* 患者卡片 */
+.patient-card {
+    background: #161b22;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.patient-card:hover {
+    border-color: rgba(88,166,255,0.3);
+    box-shadow: 0 0 20px rgba(88,166,255,0.08);
+    transform: translateY(-2px);
+}
+
+/* 报警态：整卡变红 */
+.patient-card.alarm-fall {
+    background: linear-gradient(135deg, rgba(248,81,73,0.12) 0%, rgba(218,54,51,0.06) 100%);
+    border-color: rgba(248,81,73,0.5);
+    box-shadow: 0 0 30px rgba(248,81,73,0.15);
+    animation: alarm-card-fall 1s infinite;
+}
+
+.patient-card.alarm-sos {
+    background: linear-gradient(135deg, rgba(139,0,0,0.3) 0%, rgba(218,54,51,0.15) 100%);
+    border-color: rgba(248,81,73,0.7);
+    box-shadow: 0 0 40px rgba(248,81,73,0.25);
+    animation: alarm-card-sos 0.6s infinite;
+}
+
+@keyframes alarm-card-fall {
+    0%, 100% { box-shadow: 0 0 30px rgba(248,81,73,0.15); }
+    50%       { box-shadow: 0 0 40px rgba(248,81,73,0.3); }
+}
+
+@keyframes alarm-card-sos {
+    0%, 100% { box-shadow: 0 0 40px rgba(248,81,73,0.25); }
+    50%       { box-shadow: 0 0 60px rgba(248,81,73,0.45); }
+}
+
+/* 卡片头部 */
+.patient-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.patient-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.patient-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid;
+}
+
+.patient-avatar.online {
+    background: rgba(63,185,80,0.15);
+    border-color: rgba(63,185,80,0.5);
+    color: #3fb950;
+}
+
+.patient-avatar.offline {
+    background: rgba(139,148,158,0.1);
+    border-color: rgba(139,148,158,0.3);
+    color: #8b949e;
+}
+
+.patient-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.patient-meta .patient-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f0f6fc;
+}
+
+.patient-code-tag {
+    font-size: 11px;
+    color: #8b949e;
+    margin-top: 2px;
+}
+
+.patient-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.source-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(13,110,253,0.15);
+    color: #58a6ff;
+    font-weight: 600;
+    border: 1px solid rgba(13,110,253,0.25);
+}
+
+.source-tag.mirror {
+    background: rgba(253,126,20,0.15);
+    color: #d29922;
+    border-color: rgba(253,126,20,0.25);
+}
+
+.online-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.online-badge.online {
+    background: rgba(63,185,80,0.15);
+    color: #3fb950;
+}
+
+.online-badge.offline {
+    background: rgba(139,148,158,0.15);
+    color: #8b949e;
+}
+
+.online-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* 基本信息 */
+.patient-base-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.info-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-sm);
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-chip-label {
+    font-size: 10px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.info-chip-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f0f6fc;
+}
+
+.device-id-text { font-size: 10px !important; }
+
+/* 体征数据展示 */
+.vitals-showcase {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.vital-main-block {
+    text-align: center;
+    min-width: 90px;
+}
+
+.vital-main-label {
+    font-size: 11px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.vital-main-value {
+    font-size: 42px;
+    font-weight: 800;
+    color: #58a6ff;
+    line-height: 1;
+}
+
+.vital-main-unit {
+    font-size: 13px;
+    color: #8b949e;
+}
+
+.vitals-sub-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.vital-sub-item {
+    background: rgba(255,255,255,0.04);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vital-sub-label {
+    font-size: 10px;
+    color: #8b949e;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.vital-sub-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f0f6fc;
+    line-height: 1;
+}
+
+.vital-sub-unit {
+    font-size: 10px;
+    color: #8b949e;
+    margin-top: 2px;
+}
+
+/* 环境数据 */
+.env-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.env-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.env-label {
+    font-size: 10px;
+    color: #8b949e;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.env-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f0f6fc;
+    line-height: 1;
+}
+
+.env-unit {
+    font-size: 9px;
+    color: #8b949e;
+    margin-top: 2px;
+}
+
+/* 报警状态条 */
+.alarm-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 12px;
+}
+
+.alarm-indicator {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.05);
+    color: #8b949e;
+}
+
+.alarm-indicator.fall.active {
+    background: rgba(248,81,73,0.2);
+    color: #f85149;
+    animation: alarm-ind-pulse 1s infinite;
+}
+
+.alarm-indicator.sos.active {
+    background: rgba(139,0,0,0.4);
+    color: #ff7b72;
+    animation: alarm-ind-pulse 0.5s infinite;
+}
+
+@keyframes alarm-ind-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.6; }
+}
+
+.last-update {
+    font-size: 11px;
+    color: #484f58;
+    margin-left: auto;
+}
+
+/* 紧急联系方式 */
+.emergency-section {
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.emergency-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ec-label {
+    font-size: 12px;
+    color: #8b949e;
+    flex-shrink: 0;
+}
+
+.ec-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f0f6fc;
+}
+
+.ec-phone {
+    color: #58a6ff !important;
+    font-family: monospace;
+}
+
+/* 数据闪烁更新效果 */
+@keyframes flash-update-anim {
+    0%   { color: #79c0ff; background-color: rgba(88,166,255,0.2); border-radius: 4px; }
+    100% { color: inherit; background-color: transparent; }
+}
+
+.flash-update {
+    animation: flash-update-anim 0.7s ease-out;
+}
+
+/* ==================== 报警横幅 ==================== */
+.alarm-banner {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, rgba(248,81,73,0.95) 0%, rgba(139,0,0,0.95) 100%);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 500;
+    animation: banner-shake 0.5s ease;
+    border-bottom: 2px solid rgba(248,81,73,0.5);
+}
+
+.alarm-banner.alarm-sos {
+    background: linear-gradient(90deg, rgba(248,81,73,0.97) 0%, rgba(100,0,0,0.97) 100%);
+}
+
+.alarm-banner.alarm-fall {
+    background: linear-gradient(90deg, rgba(218,54,51,0.97) 0%, rgba(100,20,0,0.97) 100%);
+}
+
+@keyframes banner-shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-8px); }
+    75%       { transform: translateX(8px); }
+}
+
+.banner-icon {
+    font-size: 24px;
+    animation: banner-icon-pulse 0.6s infinite;
+}
+
+@keyframes banner-icon-pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+}
+
+.banner-text {
+    flex: 1;
+    font-size: 15px;
+    color: #fff;
+}
+
+.banner-text strong { font-weight: 700; }
+
+.banner-time {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+}
+
+.banner-close {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.banner-close:hover { background: rgba(255,255,255,0.15); }
+
+/* ==================== 报警弹窗（管理员）==================== */
+.admin-alarm-popup {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(248,81,73,0.94);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: admin-alarm-flash 0.5s infinite;
+}
+
+.admin-alarm-popup.alarm-sos { background: rgba(139,0,0,0.96); }
+.admin-alarm-popup.alarm-fall { background: rgba(180,40,0,0.96); }
+
+@keyframes admin-alarm-flash {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.88; }
+}
+
+.admin-alarm-content {
+    background: #161b22;
+    border: 2px solid rgba(248,81,73,0.5);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.admin-alarm-icon {
+    font-size: 72px;
+    margin-bottom: 12px;
+    animation: admin-icon-pulse 0.7s infinite;
+    filter: drop-shadow(0 0 20px rgba(248,81,73,0.6));
+}
+
+@keyframes admin-icon-pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.18); }
+}
+
+.admin-alarm-content h2 {
+    color: #f85149;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.admin-alarm-info {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label {
+    font-size: 13px;
+    color: #8b949e;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f0f6fc;
+}
+
+.alarm-type {
+    color: #f85149 !important;
+}
+
+.admin-alarm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-confirm {
+    width: 100%;
+    padding: 14px;
+    background: #f85149;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-confirm:hover { background: #da3633; }
+
+.btn-dismiss {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255,255,255,0.06);
+    color: #8b949e;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-dismiss:hover { background: rgba(255,255,255,0.1); color: #f0f6fc; }
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 1200px) {
+    .patient-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    .admin-top-bar { padding: 0 16px; gap: 12px; }
+    .admin-stats-bar { gap: 6px; }
+    .stat-item { padding: 6px 12px; min-width: 70px; }
+    .stat-value { font-size: 18px; }
+    .patient-base-info { grid-template-columns: repeat(2, 1fr); }
+    .admin-main { padding: 20px 16px; }
+}
+
+@media (max-width: 600px) {
+    .patient-grid { grid-template-columns: 1fr; }
+    .admin-stats-bar { display: none; }
+}
